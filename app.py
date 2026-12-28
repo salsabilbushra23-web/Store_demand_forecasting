@@ -29,13 +29,16 @@ st.write(
 
 @st.cache_resource
 def load_model():
-    return joblib.load("best_model.pkl")
+   import xgboost as xgb
 
+   model = xgb.XGBRegressor()
+   model.load_model("best_model.json")
+   return model
 
 try:
     model = load_model()
 except Exception as e:
-    st.error("Could not load best_model.pkl.")
+    st.error("Could not load best_model.json.")
     st.error(f"Error details: {e}")
     st.stop()
 
@@ -87,7 +90,8 @@ date_range = st.date_input(
 
 if st.button("Predict Sales", type="primary"):
 
-    if len(date_range) != 2:
+    # Validate date range
+    if not isinstance(date_range, (tuple, list)) or len(date_range) != 2:
         st.warning("Please select both a start date and an end date.")
 
     elif date_range[0] > date_range[1]:
