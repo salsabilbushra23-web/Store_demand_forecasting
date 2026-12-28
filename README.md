@@ -1,42 +1,39 @@
-# Store Demand Forecasting
+# Store Item Demand Forecasting System
 
-# Project Overview
-This project focuses on predicting future product sales using historical sales data. It analyzes sales patterns across different stores and items to estimate future demand using time series forecasting techniques.
+A machine learning project that predicts daily sales per store and item (2013–2017) using time series data, deployed with a Streamlit web application.
 
-# Dataset
-We are using the Store Item Demand Forecasting dataset from Kaggle.
+## Team Members
+- Member 1 Salsabil Bushra (ID:233011912)  
+- Member 2 Subaita Samihat (ID:233006812) 
 
-**Dataset Link:**
-https://www.kaggle.com/competitions/demand-forecasting-kernels-only
+## Dataset
+- **Name:** Store Item Demand Forecasting Challenge
+- **Source:** https://www.kaggle.com/competitions/demand-forecasting-kernels-only
+- **Type / Task:** Time series / Regression
+- **Primary Metric:** SMAPE (Symmetric Mean Absolute Percentage Error — lower is better)
+- **Data Split:** Split chronologically by date (never randomly) to avoid data leakage.
+- **Reproducibility:** Fixed random seed (`SEED = 42`).
 
-# Team Members
-- **Member 1:** Salsabil Bushra — 233011912
-- **Member 2:** Subaita Samihat — 233006812
+## Project Structure
+- `member1_databaseline_rf.ipynb` — Data loading, type fixing, missing value & duplicate handling, date-based train/validation/test split, Baseline (`DummyRegressor`), and Model 1 (`RandomForestRegressor`).
+- `member2_model2_and_test.ipynb` — Model 2 (`XGBoost`), validation tuning, final test `SMAPE` evaluation, feature importance, and saving the best model.
+- `best_model.pkl` / `best_model.json` — Saved trained model files (loaded directly by the app; no retraining on startup).
+- `app.py` — Streamlit UI accepting new inputs and displaying predicted sales, estimated error range, and a Feature Importance chart.
+- `requirements.txt` — Python dependencies pinned to exact versions.
+- `README.md` — Project overview and run instructions.
 
-# Technologies Used
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Scikit-learn
-- Streamlit
+## Models & Tech Stack
+- **Models:** Baseline (`DummyRegressor`), `RandomForestRegressor`, `XGBRegressor`
+- **Libraries:** Python, Pandas, NumPy, Scikit-learn, XGBoost, Joblib, Matplotlib, Streamlit
 
-# Project Structure
-- `02_split_and_features.ipynb` — Date-based data splitting and feature engineering.
-- `app.py` — Streamlit application for displaying predictions.
-- `requirements.txt` — Required Python libraries and their versions.
+## How to Run the Project
 
-# How to Run the Project
-
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the Streamlit application:
-
-```bash
-streamlit run app.py
-```
-
+1. Clone or download this repository and open a terminal inside the project folder.
+2. Install the exact dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Launch the Streamlit web app (single command — loads the saved model, does not retrain):
+   ```bash
+   streamlit run app.py
+   ```
